@@ -34,7 +34,7 @@ class SimpleRNN(nn.Module):
             h = self.rnn_cell(x[i], h)
             y = self.fc(h)
             outputs.append(y)
-        return torch.stack(outputs, dim=0).unsqueeze(-1)
+        return torch.stack(outputs, dim=0)
         pass
 
     def backward(self, x: torch.Tensor, y: torch.Tensor, learning_rate: float) -> None:
@@ -48,7 +48,7 @@ class SimpleRNN(nn.Module):
         )
         self.optimizer.zero_grad()
         predictions = self.forward(x)
-        loss = 0.5 * ((predictions - y.reshape_as(predictions)) ** 2).sum()
+        loss = 0.5 * ((predictions - y) ** 2).sum()
         loss.backward()
         self.optimizer.step()
         pass
